@@ -20,18 +20,6 @@ spark = (
     .config("spark.jars.packages", "com.mysql:mysql-connector-j:8.3.0")  # <-- ADD THIS LINE
     .getOrCreate()
 )
-# sqldf = (
-#     spark.read
-#     .format("jdbc")
-#     .option("url", "jdbc:mysql://sudhandb1.cxycqsis6mi0.ap-south-2.rds.amazonaws.com/zeyodb")
-#     .option("user", "root")
-#     .option("password", "Sudhan99")
-#     .option("dbtable", "htest")
-#     .option("driver", "com.mysql.cj.jdbc.Driver")
-#     .load()
-# )
-#
-# sqldf.show()
 
 csvdf = (
     spark
@@ -64,6 +52,7 @@ data = [
 df = spark.createDataFrame(data).toDF(
     "txnno", "txndate", "amount", "category", "subcategory", "spendmode"
 )
+
 
 df.show()
 #DSL SHOW
